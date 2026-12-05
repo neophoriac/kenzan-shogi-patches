@@ -16,7 +16,7 @@ The patches are independent. Enable either one or both.
 | Game version | RPCS3 PPU hash | Status |
 | --- | --- | --- |
 | English translation patch 16 | `PPU-8ebf5df2793c2a38c8ac4a2538d003c326d554a1` | Tested in game |
-| Japanese original | `PPU-fc24101547eff0f4307d4f70a0cb76329f11a525` | Checked offline; not yet tested in game |
+| Japanese original | `PPU-fc24101547eff0f4307d4f70a0cb76329f11a525` | Tested in game |
 
 RPCS3 applies a patch only to the game version it is listed under. Other versions, including earlier English translation patches, are not supported.
 
@@ -38,7 +38,7 @@ Both patches are RPCS3 `calloc` code caves. Each one recognizes its target in me
 ## Compatibility
 
 - **Hook conflicts.** Another patch that hooks `0x5d2c8c` or `0x58e8b0` in the same game version would conflict with these patches.
-- **Test combinations.** On English translation patch 16, the two patches were tested together. They have not been tested with other visual patches.
+- **Test combinations.** On both game versions, the two patches were tested together. They have not been tested with other visual patches.
 - **Grid edge lines.** The grid includes the board's two outer lines on each side, as the game's own model does.
 
 ## License

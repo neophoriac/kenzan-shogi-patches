@@ -1282,7 +1282,7 @@ PPU-fc24101547eff0f4307d4f70a0cb76329f11a525:
       "Ryu ga Gotoku Kenzan! (Japanese original)":
         BLJM60064: [ "01.00" ]
     Author: Claude
-    Notes: Colors the playable Shogi piece faces by type in the Japanese original by recoloring the stock piece texture in memory as it loads. Not yet tested in game on this version. No game files are replaced or redirected. Restart Kenzan after toggling.
+    Notes: Colors the playable Shogi piece faces by type in the Japanese original by recoloring the stock piece texture in memory as it loads. No game files are replaced or redirected. Restart Kenzan after toggling.
     Patch Version: 1.0
     Patch:
       - [ calloc, 0x005d2c8c, 958 ]
@@ -2249,7 +2249,7 @@ PPU-fc24101547eff0f4307d4f70a0cb76329f11a525:
       "Ryu ga Gotoku Kenzan! (Japanese original)":
         BLJM60064: [ "01.00" ]
     Author: Claude
-    Notes: Shows thin grid lines on the Shogi board in the Japanese original. Lifts, narrows and recolors the board model's own hidden grid in memory as it loads. Not yet tested in game on this version. No game files are replaced or redirected. Restart Kenzan after toggling.
+    Notes: Shows thin grid lines on the Shogi board in the Japanese original. Lifts, narrows and recolors the board model's own hidden grid in memory as it loads. No game files are replaced or redirected. Restart Kenzan after toggling.
     Patch Version: 1.0
     Patch:
       - [ calloc, 0x0058e8b0, 298 ]
