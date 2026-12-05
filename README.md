@@ -40,3 +40,7 @@ Both patches are RPCS3 `calloc` code caves. Each one recognizes its target in me
 - **Hook conflicts.** Another patch that hooks `0x5d2c8c` or `0x58e8b0` in the same game version would conflict with these patches.
 - **Test combinations.** On English translation patch 16, the two patches were tested together. They have not been tested with other visual patches.
 - **Grid edge lines.** The grid includes the board's two outer lines on each side, as the game's own model does.
+
+## License
+
+The patches and this repository are released under the [MIT License](LICENSE). *Ryu ga Gotoku Kenzan!* and its assets belong to their owners. This repository contains no game files.
