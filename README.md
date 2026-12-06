@@ -6,7 +6,7 @@ RPCS3 patches for the Shogi minigame in *Ryu ga Gotoku Kenzan!* (BLJM60064). The
 
 | Patch | What it does |
 | --- | --- |
-| **Shogi - Guide arrows, suggestion and settings** | Press L3 during a match to open a settings menu. It switches by-type piece colors, grid lines, a last-move arrow, unlimited take backs and a move suggestion live, and holds the game's hidden match settings. |
+| **Shogi - Guide arrows, suggestion and settings** (1 of 2 and 2 of 2) | Press L3 during a match to open a settings menu. It switches by-type piece colors, grid lines, a last-move arrow, unlimited take backs and a move suggestion live, and holds the game's hidden match settings. |
 | **Shogi - By type piece colors** | Gives each piece type its own wood color, so pawns, lances, knights, silvers, golds, bishops, rooks and kings are easy to tell apart. |
 | **Shogi - Board grid lines** | Draws thin dark-brown grid lines on the board. |
 
@@ -26,7 +26,7 @@ RPCS3 applies a patch only to the game version it is listed under. Other version
 1. Download `kenzan_shogi_patch.yml` from the [latest release](../../releases/latest).
 2. In RPCS3, open **Manage → Game Patches**.
 3. Drag the file onto the Game Patches window and choose **Import**. RPCS3 only accepts a file whose name ends in `patch.yml`, so if your browser saved it as `kenzan_shogi_patch (1).yml`, rename it first. Copying the file into RPCS3's `patches` folder doesn't install it.
-4. Under *Ryu ga Gotoku Kenzan!*, tick the patches you want, then save. The settings patch is listed twice, the second time with "(2)": one entry patches the Shogi module, the other the main program. Tick both.
+4. Under *Ryu ga Gotoku Kenzan!*, tick the patches you want, then save. The settings patch has two parts, (1 of 2) for the main program and (2 of 2) for the Shogi module. Tick both.
 5. Restart Kenzan. Patches are applied when the game starts.
 
 ## The settings menu
@@ -45,7 +45,7 @@ The patches are RPCS3 code caves. Each one recognizes its target in memory and o
 
 - **By type piece colors** hooks the game's texture upload at `0x5d2c8c`. It runs only when the upload matches the stock Shogi piece texture: a 512×512 surface with one mip and eight known texture words. It then recolors the wood in that texture as it loads. Every other texture upload returns within a few instructions. A recolored texture no longer matches, so loading it again changes nothing.
 - **Board grid lines** hooks the model loader at `0x58e8b0`. The board model already contains a grid, but in the stock game it sits about 0.0001 above the board surface and never appears. The patch first checks that every grid vertex has its stock value. It then raises the grid to 0.003 above the board, narrows the lines from 0.006 to 0.0027 wide, and gives them the wood beneath them, darkened. A rewritten board no longer matches, so loading it again changes nothing.
-- **Guide arrows, suggestion and settings** has two parts. In the main program it hooks the same two places as the separate patches, keeps the stock and changed piece texture and grid in a reserved block (`0x0f0c0000`), and copies either one into place when a menu switch changes. In the Shogi module it adds the menu and its drawing, the arrows, the suggestion search and a full-match move record for take backs.
+- **Guide arrows, suggestion and settings** has two parts, because RPCS3 needs one entry per patched file. Part 1 of 2, in the main program, hooks the same two places as the separate patches, keeps the stock and changed piece texture and grid in a reserved block (`0x0f0c0000`), and copies either one into place when a menu switch changes. Part 2 of 2, in the Shogi module, adds the menu and its drawing, the arrows, the suggestion search and a full-match move record for take backs.
 
 ## Compatibility
 

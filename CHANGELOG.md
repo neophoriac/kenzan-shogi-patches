@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.1.1
+
+- **Shogi - Guide arrows, suggestion and settings**: its two entries are now named "(1 of 2)" for the main program and "(2 of 2)" for the Shogi module, so the Game Patches window shows that you need both. In 1.1.0 they shared one name, and RPCS3 added a file code to each. The patch code is unchanged. If you imported 1.1.0, remove its two entries (right-click, Remove Patch) after importing this one.
+
 ## 1.1.0
 
 - **Shogi - Guide arrows, suggestion and settings** 1.0: new. Press L3 during a match to open a settings menu that switches by-type piece colors, grid lines, a last-move arrow, unlimited take backs and a move suggestion live, and holds the game's hidden match settings. English translation patch 16 only; tick both of its entries.

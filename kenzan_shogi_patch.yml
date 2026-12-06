@@ -1,12 +1,12 @@
 Version: 1.2
 
 PRX-hcwkop8vL1Hgbu1xbrkGggHY6gUh-0:
-  "Shogi - Guide arrows, suggestion and settings":
+  "Shogi - Guide arrows, suggestion and settings (2 of 2)":
     Games:
       "Ryu ga Gotoku Kenzan! (English translation)":
         BLJM60064: [ "01.00" ]
     Author: neophoriac, Claude
-    Notes: "Press L3 during a match to open a Shogi settings menu. It switches by-type piece colors, grid lines, a last-move arrow, unlimited take backs and a move suggestion (□ on your turn) live, and holds the game's hidden match settings. Tick both entries of this patch. Do not use it with the separate By type piece colors or Board grid lines patches. Restart Kenzan after toggling."
+    Notes: "Press L3 during a match to open a Shogi settings menu. It switches by-type piece colors, grid lines, a last-move arrow, unlimited take backs and a move suggestion (□ on your turn) live, and holds the game's hidden match settings. Tick both parts, 1 of 2 and 2 of 2. Do not use it with the separate By type piece colors or Board grid lines patches. Restart Kenzan after toggling."
     Patch Version: 1.0
     Patch:
       - [ be32, 0x000068a8, 0x4e800020 ]
@@ -11853,12 +11853,12 @@ PRX-hcwkop8vL1Hgbu1xbrkGggHY6gUh-0:
       - [ be32, 0x0, 0x7c006378 ]
 
 PPU-8ebf5df2793c2a38c8ac4a2538d003c326d554a1:
-  "Shogi - Guide arrows, suggestion and settings":
+  "Shogi - Guide arrows, suggestion and settings (1 of 2)":
     Games:
       "Ryu ga Gotoku Kenzan! (English translation)":
         BLJM60064: [ "01.00" ]
     Author: neophoriac, Claude
-    Notes: "Press L3 during a match to open a Shogi settings menu. It switches by-type piece colors, grid lines, a last-move arrow, unlimited take backs and a move suggestion (□ on your turn) live, and holds the game's hidden match settings. Tick both entries of this patch. Do not use it with the separate By type piece colors or Board grid lines patches. Restart Kenzan after toggling."
+    Notes: "Press L3 during a match to open a Shogi settings menu. It switches by-type piece colors, grid lines, a last-move arrow, unlimited take backs and a move suggestion (□ on your turn) live, and holds the game's hidden match settings. Tick both parts, 1 of 2 and 2 of 2. Do not use it with the separate By type piece colors or Board grid lines patches. Restart Kenzan after toggling."
     Patch Version: 1.0
     Patch:
       - [ alloc, 0x0f0c0000, 0x50000 ]
