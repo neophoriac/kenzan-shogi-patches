@@ -23,9 +23,9 @@ RPCS3 applies a patch only to the game version it is listed under. Other version
 
 ## Install
 
-1. Download `kenzan_shogi_patches.yml` from the [latest release](../../releases/latest).
+1. Download `kenzan_shogi_patch.yml` from the [latest release](../../releases/latest).
 2. In RPCS3, open **Manage → Game Patches**.
-3. Drag the file onto the Game Patches window and confirm the import.
+3. Drag the file onto the Game Patches window and choose **Import**. RPCS3 only accepts a file whose name ends in `patch.yml`, so if your browser saved it as `kenzan_shogi_patch (1).yml`, rename it first. Copying the file into RPCS3's `patches` folder doesn't install it.
 4. Under *Ryu ga Gotoku Kenzan!*, tick the patches you want, then save. The settings patch is listed twice, the second time with "(2)": one entry patches the Shogi module, the other the main program. Tick both.
 5. Restart Kenzan. Patches are applied when the game starts.
 
