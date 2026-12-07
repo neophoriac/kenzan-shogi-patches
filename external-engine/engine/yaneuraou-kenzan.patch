@@ -1,0 +1,16 @@
+diff --git a/source/attacks.cpp b/source/attacks.cpp
+index bea4502..5bede26 100644
+--- a/source/attacks.cpp
++++ b/source/attacks.cpp
+@@ -87,9 +87,9 @@ constexpr auto make_between_bitboards(std::index_sequence<I...>) {
+ 
+ // Stockfishの表は終点込み。将棋版は両端を除く区間を共有し、公開between_bb()で終点を足す。
+ // 内部区間が必要な将棋専用処理は、between_exclusive_bb()で追加演算なしに参照できる。
+-alignas(64) extern constexpr std::array<Bitboard, 638> BetweenBB =
++alignas(64) extern const std::array<Bitboard, 638> BetweenBB =
+   make_between_bitboards(std::make_index_sequence<638>{});
+-alignas(64) extern constexpr std::array<std::array<u16, SQ_NB_PLUS1>, SQ_NB_PLUS1> BetweenIndex =
++alignas(64) extern const std::array<std::array<u16, SQ_NB_PLUS1>, SQ_NB_PLUS1> BetweenIndex =
+   Between.indices;
+ #endif
+ 

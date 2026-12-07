@@ -1,0 +1,4 @@
+# Build output and the YaneuraOu clone (see external-engine/README.md)
+external-engine/plugin/out/
+external-engine/engine/out/
+external-engine/engine/YaneuraOu/
