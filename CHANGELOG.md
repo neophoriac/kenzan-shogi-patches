@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.3.0
+
+- **Shogi - Guide arrows, suggestion and settings** 1.2 (both parts):
+  - **Opponent comments:** with this Debug setting on, the CPU says a line after its first move of a match, then only when its mood changes. Its mood follows its own score, in the game's five ranges from losing badly to well ahead. In 1.2.x the game showed one on about 1 CPU move in 10, at random, repeating the same line while the mood held.
+  - **Opponent comments** now stays on between matches, like the other settings. In 1.2.x every new match switched it off.
+  - **The CPU's top line,** said when it's well ahead, now reads "You've got a long way to go." English translation patch 16 has "This ain't over yet...", a mistranslation of the Japanese taunt まだまだやな. This is the only change to the main program's part (1 of 2).
+  - **Kiryu plays** now shows who moved first in the current match. In 1.2.x it showed "First" whenever it was Kiryu's turn, and changing it swapped whose turn it was at once. Left and right now only pick a value for the next ○ restart, and a plain ○ restart keeps who moved first. The status display shows the same value.
+  - Re-import the patch file and keep both parts ticked.
+- **Engine add-on:** unchanged at 1.2.1. This release attaches the same `kenzan-shogi-engine.zip`.
+
 ## 1.2.1
 
 - **Engine add-on** 1.2.1: YaneuraOu now ends when you stop the game. In 1.2.0 it stayed loaded, idle but holding about 260 to 300 MB of memory, until RPCS3 closed. The next game's first □ starts it again, which adds about 0.3 seconds. Only `kenzan-shogi-engine.zip` changed; the patch file is the same as in 1.2.0, so there is nothing to re-import.
