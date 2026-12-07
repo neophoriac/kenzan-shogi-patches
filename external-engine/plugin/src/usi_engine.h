@@ -1,4 +1,5 @@
-// A USI engine in its own process, started on the first search.
+// A USI engine in its own process, started on the first search and ended by
+// Close (or when this object goes).
 //
 // The process runs hidden at below-normal priority, in a Job object that ends
 // it when this process closes, even after a crash. Its working folder is the
@@ -44,6 +45,8 @@ class UsiEngine : public Engine {
   uint32_t Search(const std::string& position, uint32_t movetimeMs) override;
   void Stop() override;
   std::vector<Event> Poll() override;
+  // Sends "quit", waits up to a second, then ends the process.
+  void Close() override;
 
   bool Running() const { return process_ != nullptr; }
   DWORD ProcessId() const { return process_ ? GetProcessId(process_) : 0; }

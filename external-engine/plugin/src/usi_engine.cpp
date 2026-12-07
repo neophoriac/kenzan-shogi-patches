@@ -205,6 +205,16 @@ void UsiEngine::Stop() {
   }
 }
 
+void UsiEngine::Close() {
+  queued_.reset();
+  running_.reset();
+  pending_.clear();
+  if (!process_) return;
+  const DWORD pid = GetProcessId(process_);
+  Shutdown(true);
+  log_->Line("engine: ended (pid %lu)", pid);
+}
+
 void UsiEngine::StartQueued() {
   running_ = std::move(queued_);
   queued_.reset();

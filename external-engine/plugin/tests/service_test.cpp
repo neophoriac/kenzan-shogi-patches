@@ -28,6 +28,7 @@ class FakeEngine : public Engine {
   };
   std::vector<Call> searches;
   int stops = 0;
+  int closes = 0;
   std::vector<Event> next;
 
   uint32_t Search(const std::string& position, uint32_t ms) override {
@@ -35,6 +36,7 @@ class FakeEngine : public Engine {
     return searches.back().id;
   }
   void Stop() override { stops++; }
+  void Close() override { closes++; }
   std::vector<Event> Poll() override {
     std::vector<Event> out;
     out.swap(next);
@@ -252,7 +254,7 @@ TEST("service: a move list that doesn't lead to the board sends the board alone"
     CHECK_STR(call.position, "position sfen lnsgkgsnl/1r5b1/pppppp1pp/6p2/9/2P6/PP1PPPPPP/1B5R1/LNSGKGSNL b - 3");
 }
 
-TEST("service: when the mailbox goes away it detaches and stops the engine") {
+TEST("service: when the mailbox goes away it detaches and closes the engine") {
   Rig rig;
   rig.Magic();
   rig.Tick();
@@ -262,7 +264,10 @@ TEST("service: when the mailbox goes away it detaches and stops the engine") {
   rig.guest.Unmap(kBlock, 0x10000);
   rig.Tick();
   CHECK(!rig.service.attached());
-  CHECK_EQ(rig.engine.stops, 1);
+  CHECK_EQ(rig.engine.closes, 1);
+  CHECK_EQ(rig.engine.stops, 0);
+  rig.Tick(5);  // detached: no second close
+  CHECK_EQ(rig.engine.closes, 1);
   rig.guest.Map(kBlock, 0x10000);  // a new boot: zero-filled
   rig.Tick(5);
   CHECK(!rig.service.attached());
@@ -272,4 +277,9 @@ TEST("service: when the mailbox goes away it detaches and stops the engine") {
   CHECK(rig.service.attached());
   CHECK_EQ(rig.engine.searches.size(), size_t{1});
   CHECK(rig.Mail(Mailbox::kHeartbeatAt) != 0);
+  rig.Play({});
+  rig.Ask(Mailbox::kSearch);  // the new boot's first request asks the engine again
+  rig.Tick();
+  CHECK_EQ(rig.engine.searches.size(), size_t{2});
+  CHECK_EQ(rig.engine.closes, 1);
 }

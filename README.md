@@ -68,7 +68,7 @@ A **shogi engine** is a program that plays shogi: it reads ahead through the pos
 2. Download `kenzan-shogi-engine.zip` from the [latest release](../../releases/latest).
 3. Copy `version.dll` and the `plugins` folder from the zip into RPCS3's folder, the one that holds `rpcs3.exe`. If Windows asks, merge the folders.
 4. Start Kenzan and a Shogi match, then press L3. Below Move suggestion, a Suggestion engine row reads YaneuraOu. The row shows while the add-on runs, the move suggestion is on and the match has standard rules.
-5. Press □ on your turn. The card shows `Depth N・P%` for about 3 seconds, then the move and its teal arrow. YaneuraOu starts at the first □ and stops when RPCS3 closes.
+5. Press □ on your turn. The card shows `Depth N・P%` for about 3 seconds, then the move and its teal arrow. YaneuraOu starts at the first □ and ends when you stop the game, so it holds no memory while you do something else in RPCS3. The next game's first □ starts it again, which adds about 0.3 seconds.
 
 If the engine fails or stops answering, that suggestion falls back to Kenzan's engine. Threads, hash size, think time and the log are set in `plugins\kenzan-shogi-engine.ini`; the zip's `kenzan-shogi-engine-README.txt` explains them.
 
@@ -77,7 +77,7 @@ To uninstall, close RPCS3 and delete `version.dll`, `plugins\kenzan-shogi-engine
 ### What it installs, and safety
 
 - `version.dll` is [Ultimate ASI Loader](https://github.com/ThirteenAG/Ultimate-ASI-Loader), an open-source mod loader. RPCS3 loads it from its own folder at start-up, and it loads `plugins\kenzan-shogi-engine.asi`, this project's plugin. It loads every `.asi` file in RPCS3's folder and its `scripts` and `plugins` folders, so add only plugins you trust.
-- The plugin and the patch talk through a small mailbox in the game's memory. On □ the plugin reads the board and the match's moves, asks YaneuraOu and writes the move back. YaneuraOu runs on your PC as a separate, hidden process at below-normal priority.
+- The plugin and the patch talk through a small mailbox in the game's memory. On □ the plugin reads the board and the match's moves, asks YaneuraOu and writes the move back. YaneuraOu runs on your PC as a separate, hidden process at below-normal priority, from the first □ until the game stops.
 - Nothing uses the network, and no game or RPCS3 file is changed.
 - The files are not code-signed, so some antivirus programs may warn about `version.dll`. Each release lists every file's SHA-256 hash in `SHA256SUMS.txt`, and all the sources are public: the plugin and build scripts in [`external-engine`](external-engine/README.md), and YaneuraOu's exact source in the release.
 - RPCS3 doesn't support plugins. Before reporting a problem to RPCS3, remove `version.dll` and check that it still happens.

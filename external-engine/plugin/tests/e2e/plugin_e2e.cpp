@@ -3,6 +3,7 @@
 // folder with its own ini, and plays the patch's side of the mailbox against the
 // real engine. Usage: plugin-e2e.exe <plugin.asi> <engine.exe>
 #include <windows.h>
+#include <tlhelp32.h>
 
 #include <cstdio>
 #include <cstring>
@@ -57,6 +58,18 @@ uint32_t Ask(uint32_t command, uint32_t count) {
 }
 bool Answered(uint32_t serial) {
   return Get(Mailbox::kReplyAt) == serial && Get(Mailbox::kStateAt) >= Mailbox::kReady;
+}
+// Whether the engine runs: the plugin starts it, so it is this process's only child.
+bool EngineRunning() {
+  HANDLE snapshot = CreateToolhelp32Snapshot(TH32CS_SNAPPROCESS, 0);
+  if (snapshot == INVALID_HANDLE_VALUE) return false;
+  PROCESSENTRY32W entry{};
+  entry.dwSize = sizeof entry;
+  bool found = false;
+  for (BOOL more = Process32FirstW(snapshot, &entry); more && !found; more = Process32NextW(snapshot, &entry))
+    found = entry.th32ParentProcessID == GetCurrentProcessId();
+  CloseHandle(snapshot);
+  return found;
 }
 
 }  // namespace
@@ -149,14 +162,28 @@ int main(int argc, char** argv) {
   Expect(WaitFor([&] { return Answered(serial); }, 3000), "the next request is answered after the think time");
   std::printf("     answered in %llu ms\n", GetTickCount64() - start);
 
-  // The game stops: the block goes away, so the plugin detaches.
+  // The game stops: the block goes away, so the plugin detaches and ends the engine.
+  Expect(EngineRunning(), "the engine runs while the game does");
+  start = GetTickCount64();
   VirtualFree(At(kBlock), 0x10000, MEM_DECOMMIT);
-  Sleep(500);
+  Expect(WaitFor([] { return !EngineRunning(); }, 5000),
+         "when the game stops, the engine process ends");
+  std::printf("     ended %llu ms after the block went\n", GetTickCount64() - start);
   VirtualAlloc(At(kBlock), 0x10000, MEM_COMMIT, PAGE_READWRITE);
   Sleep(500);
   silent = true;
   for (uint32_t i = 0; i < 0x100; i++) silent &= At(kBlock)[i] == 0;
   Expect(silent, "after the block comes back empty, the plugin writes nothing");
+
+  // A new game: the plugin attaches again, and its first request starts the engine again.
+  Put(Mailbox::kMagicAt, Mailbox::kMagic);
+  Put(Mailbox::kVersionAt, Mailbox::kVersion);
+  Expect(WaitFor([] { return Get(Mailbox::kHeartbeatAt) != 0; }, 2000), "a heartbeat after the new game's magic");
+  start = GetTickCount64();
+  serial = Ask(Mailbox::kSearch, 2);
+  Expect(WaitFor([&] { return Answered(serial); }, 90000) && Get(Mailbox::kStateAt) == Mailbox::kReady,
+         "the new game's first request starts the engine again and is answered");
+  std::printf("     answered in %llu ms\n", GetTickCount64() - start);
 
   std::printf("--- plugin log ---\n");
   FILE* log = _wfsopen((folder + L"\\kenzan-shogi-engine.log").c_str(), L"r", _SH_DENYNO);

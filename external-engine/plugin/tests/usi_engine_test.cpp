@@ -156,6 +156,26 @@ TEST("usi engine: closing the engine ends its process") {
   CHECK(Exited(pid));
 }
 
+TEST("usi engine: Close ends a searching engine without events, and the next search starts a new one") {
+  Log log;
+  UsiEngine engine(Fake(), &log);
+  const uint32_t id = engine.Search("position slow", 60000);
+  Engine::Event end{};
+  Until(engine, id, 200, &end);
+  const DWORD pid = engine.ProcessId();
+  CHECK(pid != 0);
+  engine.Close();
+  CHECK(!engine.Running());
+  CHECK(Exited(pid));
+  CHECK(engine.Poll().empty());
+  engine.Close();  // nothing runs: no effect
+  const uint32_t again = engine.Search("position startpos", 50);
+  CHECK(engine.Running());
+  CHECK(engine.ProcessId() != pid);
+  Until(engine, again, 3000, &end);
+  CHECK_EQ(int{end.kind}, int{Engine::Event::kBestMove});
+}
+
 TEST("usi engine: the real YaneuraOu answers a legal move (skipped when not built)") {
   const std::wstring exe = Beside(L"..\\..\\engine\\out\\YaneuraOu-kenzan.exe");
   if (GetFileAttributesW(exe.c_str()) == INVALID_FILE_ATTRIBUTES) {

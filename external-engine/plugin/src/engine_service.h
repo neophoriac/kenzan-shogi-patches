@@ -2,10 +2,13 @@
 //
 // One owner for the plugin's side of the protocol: it beats the heartbeat,
 // takes up each new request, reads the board and the match's moves from guest
-// memory, asks the engine and writes the answer. Tick runs one pass and never
-// blocks; the plugin's worker thread calls it about every 10 ms. It writes
-// nothing to guest memory unless the mailbox's magic and version are there in
-// that pass.
+// memory, asks the engine and writes the answer. Tick runs one pass; the
+// plugin's worker thread calls it about every 10 ms. It writes nothing to
+// guest memory unless the mailbox's magic and version are there in that pass.
+// When the mailbox goes away (the game stopped), it detaches and closes the
+// engine, so YaneuraOu doesn't hold its memory until RPCS3 closes; that pass
+// waits up to a second for the engine to quit. The next request starts it
+// again. Every other pass never blocks.
 #pragma once
 
 #include <cstdint>

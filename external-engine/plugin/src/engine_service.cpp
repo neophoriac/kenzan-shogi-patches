@@ -31,8 +31,8 @@ void EngineService::Tick(uint64_t now) {
   const auto events = engine_->Poll();
   if (!mailbox_.Present()) {
     if (attached_) {
-      log_->Line("mailbox gone; detached");
-      engine_->Stop();
+      log_->Line("mailbox gone; detached, ending the engine");
+      engine_->Close();
       current_.reset();
       attached_ = false;
     }

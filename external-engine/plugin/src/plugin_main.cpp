@@ -18,7 +18,7 @@
 
 namespace {
 
-constexpr char kVersion[] = "1.2.0";
+constexpr char kVersion[] = "1.2.1";
 constexpr DWORD kTickMs = 10;
 constexpr DWORD kFindMs = 250;
 constexpr DWORD kIdleMs = 100;

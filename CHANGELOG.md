@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.2.1
+
+- **Engine add-on** 1.2.1: YaneuraOu now ends when you stop the game. In 1.2.0 it stayed loaded, idle but holding about 260 to 300 MB of memory, until RPCS3 closed. The next game's first □ starts it again, which adds about 0.3 seconds. Only `kenzan-shogi-engine.zip` changed; the patch file is the same as in 1.2.0, so there is nothing to re-import.
+
 ## 1.2.0
 
 - **Optional engine add-on:** new download, `kenzan-shogi-engine.zip`, for Windows. It lets the move suggestion ask YaneuraOu, a much stronger, open-source shogi engine, for 3 seconds a move. The patch works without it. See [Stronger suggestions with the optional engine](README.md#stronger-suggestions-with-the-optional-engine).

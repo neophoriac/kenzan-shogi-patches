@@ -26,8 +26,12 @@ class Engine {
   // search still reports its kBestMove.
   virtual void Stop() = 0;
   // Advances the engine without blocking and returns what happened since
-  // the last call. Every search that starts ends in kBestMove or kFailed.
+  // the last call. Every search that starts ends in kBestMove or kFailed,
+  // unless Close drops it first.
   virtual std::vector<Event> Poll() = 0;
+  // Ends the engine, if it runs, and drops every search without further
+  // events, freeing what the engine holds. The next Search starts it again.
+  virtual void Close() = 0;
 };
 
 }  // namespace kenzan
