@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.4.0
+
+- **Shogi - Guide arrows, suggestion and settings** 1.3 (both parts):
+  - **Guided route:** a new switch in the menu's Guide section, after Move suggestion. It shows in every ranked match and challenge, and in Chapter 10's story match against the Old Man: the matches the [Kenzan guide](https://neophoriac.github.io/kenzan-guide/) has winning routes for. Turn it on and, on Kiryu's turn, the board rings and arrows the route's next moves, and the card above the board names the move.
+  - A move off the route isn't taken: the card reads "Play a highlighted move" instead.
+  - If the CPU plays a reply the guide never recorded, the card reads "Off the route" and the move suggestion searches by itself every turn. Take Back steps back along the route.
+  - Turning it on once the moves have left the route needs a restart: the row reads "○ Restart match to begin".
+  - The route data makes the patch file about 3.4 MB.
+  - The main program's part (1 of 2) only has new notes. Re-import the patch file and keep both parts ticked.
+- **Engine add-on:** unchanged at 1.2.1. This release attaches the same `kenzan-shogi-engine.zip`.
+
 ## 1.3.0
 
 - **Shogi - Guide arrows, suggestion and settings** 1.2 (both parts):
